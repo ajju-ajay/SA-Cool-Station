@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chat - S.A COOL STATION</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .chat-box {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: #0b5ed7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h2 {
+            margin: 0 0 8px;
+        }
+
+        .messages {
+            padding: 20px;
+            min-height: 300px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            max-width: 80%;
+        }
+
+        .customer {
+            background: #dbeafe;
+            margin-left: auto;
+        }
+
+        .mechanic {
+            background: #e9ecef;
+            margin-right: auto;
+        }
+
+        .sender {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form {
+            padding: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #0b5ed7;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #0b5ed7;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="chat-box">
+
+        <div class="header">
+
+            <h2>💬 S.A COOL STATION</h2>
+
+            <p>Chat with our technician</p>
+
+        </div>
+
+
+        <div class="messages">
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message
+                        {% if message['sender'] == 'Customer' %}
+                            customer
+                        {% else %}
+                            mechanic
+                        {% endif %}
+                    ">
+
+                        <div class="sender">
+                            {{ message["sender"] }}
+                        </div>
+
+                        <div>
+                            {{ message["message"] }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p style="text-align:center;">
+                    👋 Start a conversation with
+                    S.A COOL STATION.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <form method="POST" class="form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your name"
+                value="{{ name }}"
+                required
+            >
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Your phone number"
+                value="{{ phone }}"
+                required
+            >
+
+            <textarea
+                name="message"
+                placeholder="Type your message..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                📤 Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <a href="/" class="back">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+
+</html>

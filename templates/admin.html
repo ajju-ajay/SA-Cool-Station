@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - S.A COOL STATION</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+        }
+
+        header {
+            background: #0b5ed7;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .booking {
+            background: white;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .booking h2 {
+            margin-top: 0;
+            color: #0b5ed7;
+        }
+
+        .info {
+            margin: 8px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #ffc107;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+        }
+
+        .call {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .container > h2 {
+        font-size: 20px;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .stat {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .stat strong {
+        font-size: 28px;
+    }
+
+    .booking {
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .booking h2 {
+        font-size: 20px;
+    }
+
+    .info {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .call {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+}
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 160px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat h3 {
+            margin: 0 0 10px;
+        }
+
+        .stat strong {
+            font-size: 32px;
+        }
+</head>
+
+<body>
+
+<header>
+
+    <h1>🧑‍🔧 S.A COOL STATION</h1>
+
+    <p>Mechanic Dashboard</p>
+
+</header>
+
+
+<div class="container">
+
+    <h2>📊 Dashboard</h2>
+
+    <div class="stats">
+
+        <div class="stat pending">
+            <h3>🟡 Pending</h3>
+            <strong>{{ counts["Pending"] }}</strong>
+        </div>
+
+        <div class="stat accepted">
+            <h3>🟢 Accepted</h3>
+            <strong>{{ counts["Accepted"] }}</strong>
+        </div>
+
+        <div class="stat progress">
+            <h3>🔵 In Progress</h3>
+            <strong>{{ counts["In Progress"] }}</strong>
+        </div>
+
+        <div class="stat completed">
+            <h3>✅ Completed</h3>
+            <strong>{{ counts["Completed"] }}</strong>
+        </div>
+
+        <div class="stat rejected">
+            <h3>❌ Rejected</h3>
+            <strong>{{ counts["Rejected"] }}</strong>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:35px;">
+        📋 Customer Bookings
+    </h2>
+<!-- =========================
+     CUSTOMER MESSAGES
+========================= -->
+
+<div style="
+    background:white;
+    padding:25px;
+    margin-top:30px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+">
+
+    <h2 style="color:#0b5ed7;">
+        💬 Customer Messages
+
+        {% if unread_count > 0 %}
+            <span style="
+                background:#dc3545;
+                color:white;
+                font-size:14px;
+                padding:5px 10px;
+                border-radius:20px;
+            ">
+                🔔 {{ unread_count }} unread
+            </span>
+        {% endif %}
+    </h2>
+
+    {% if customers %}
+
+        {% for customer in customers %}
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:15px;
+                margin-top:10px;
+                background:#f4f8fb;
+                border-radius:10px;
+            ">
+
+                <div>
+                    <strong>
+                        👤 {{ customer.name }}
+                    </strong>
+
+                    <br>
+
+                    <small>
+                        📞 {{ customer.phone }}
+                    </small>
+                </div>
+
+                <a
+                    href="/admin/chat?phone={{ customer.phone }}"
+                    style="
+                        background:#0b5ed7;
+                        color:white;
+                        padding:10px 15px;
+                        border-radius:7px;
+                        text-decoration:none;
+                        font-weight:bold;
+                    "
+                >
+                    💬 Open Chat
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No customer messages yet.
+        </p>
+
+    {% endif %}
+
+</div>
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking">
+
+            <h2>
+                Booking #{{ booking["id"] }}
+            </h2>
+
+            <div class="info">
+                👤 <strong>Customer:</strong>
+                {{ booking["name"] }}
+            </div>
+
+            <div class="info">
+                📞 <strong>Phone:</strong>
+                {{ booking["phone"] }}
+            </div>
+
+            <div class="info">
+                🔧 <strong>Service:</strong>
+                {{ booking["service"] }}
+            </div>
+
+            <div class="info">
+                📝 <strong>Problem:</strong>
+                {{ booking["problem"] or "Not provided" }}
+            </div>
+
+            <div class="info">
+                📍 <strong>Address:</strong>
+                {{ booking["address"] }}
+            </div>
+
+            <div class="info">
+                📅 <strong>Date:</strong>
+                {{ booking["booking_date"] }}
+            </div>
+
+            <div class="info">
+                🕐 <strong>Time:</strong>
+                {{ booking["booking_time"] }}
+            </div>
+
+            <div class="info">
+
+                📌 <strong>Status:</strong>
+
+                <span class="status">
+                    {{ booking["status"] }}
+                </span>
+
+            </div>
+
+            <a
+                class="call"
+                href="tel:{{ booking['phone'] }}"
+            >
+                📞 Call Customer
+            </a>
+<div style="margin-top: 15px;">
+
+    {% if booking["status"] == "Pending" %}
+
+        <a class="call"
+           style="background:#198754;"
+           href="/admin/booking/{{ booking['id'] }}/Accepted">
+            ✅ Accept
+        </a>
+
+        <a class="call"
+           style="background:#dc3545;"
+           href="/admin/booking/{{ booking['id'] }}/Rejected">
+            ❌ Reject
+        </a>
+
+    {% elif booking["status"] == "Accepted" %}
+
+        <a class="call"
+           href="/admin/booking/{{ booking['id'] }}/In%20Progress">
+            🔧 Start Service
+        </a>
+
+    {% elif booking["status"] == "In Progress" %}
+
+        <a class="call"
+           style="background:#198754;"
+           href="/admin/booking/{{ booking['id'] }}/Completed">
+            ✅ Mark Completed
+        </a>
+
+    {% endif %}
+
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h2>📭 No bookings yet</h2>
+
+            <p>
+                Customer bookings will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Track Booking - S.A COOL STATION</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b5ed7;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0b5ed7;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f8d7da;
+            color: #842029;
+            border-radius: 7px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            background: #ffc107;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0b5ed7;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📋 Track Your Booking</h1>
+
+        <form method="POST">
+
+            <label>Booking ID</label>
+
+            <input
+                type="number"
+                name="booking_id"
+                placeholder="Example: 1"
+                required
+            >
+
+            <label>Phone Number</label>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter your booking phone number"
+                required
+            >
+
+            <button type="submit">
+                🔍 Track Booking
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error">
+            ❌ {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        {% if booking %}
+
+        <div class="result">
+
+            <h2>
+                Booking #{{ booking["id"] }}
+            </h2>
+
+            <p>
+                👤 <strong>Name:</strong>
+                {{ booking["name"] }}
+            </p>
+
+            <p>
+                🔧 <strong>Service:</strong>
+                {{ booking["service"] }}
+            </p>
+
+            <p>
+                📅 <strong>Date:</strong>
+                {{ booking["booking_date"] }}
+            </p>
+
+            <p>
+                🕐 <strong>Time:</strong>
+                {{ booking["booking_time"] }}
+            </p>
+
+            <p>
+                📍 <strong>Address:</strong>
+                {{ booking["address"] }}
+            </p>
+
+            <p>
+                📌 <strong>Status:</strong>
+            </p>
+
+            <div class="status">
+                {{ booking["status"] }}
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <a href="/" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

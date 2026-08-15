@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard - S.A COOL STATION</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #222;
+        }
+
+        header {
+            background: #0b5ed7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .booking {
+            border-left: 5px solid #0b5ed7;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8fbff;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .chat-box {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #f7f7f7;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            max-width: 75%;
+        }
+
+        .customer {
+            background: #d9ecff;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .mechanic {
+            background: #e5e5e5;
+            margin-right: auto;
+        }
+
+        .sender {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-form input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #0b5ed7;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #084298;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 10px;
+            color: #0b5ed7;
+            text-decoration: none;
+        }
+
+    </style>
+/* =========================
+   MOBILE RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .booking,
+    .chat,
+    .dashboard-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .messages {
+        max-height: 400px;
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 90%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 80px;
+        font-size: 15px;
+    }
+
+    input,
+    select,
+    button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    button {
+        margin-top: 10px;
+    }
+
+    a {
+        word-break: break-word;
+    }
+
+}
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>👤 Customer Dashboard</h1>
+
+    <p>S.A COOL STATION</p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <div class="card">
+
+        <h2>👋 Welcome, {{ name }}</h2>
+
+        <p>
+            Phone: <strong>{{ phone }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- BOOKINGS -->
+
+    <div class="card">
+
+        <h2>📋 My Bookings</h2>
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+
+                <div class="booking">
+
+                    <p>
+                        <strong>Booking #{{ booking["id"] }}</strong>
+                    </p>
+
+                    <p>
+                        🔧 Service:
+                        {{ booking["service"] }}
+                    </p>
+
+                    <p>
+                        📝 Problem:
+                        {{ booking["problem"] }}
+                    </p>
+
+                    <p>
+                        📅 Date:
+                        {{ booking["booking_date"] }}
+                    </p>
+
+                    <p>
+                        🕐 Time:
+                        {{ booking["booking_time"] }}
+                    </p>
+
+                    <p>
+                        📌 Status:
+                        <span class="status">
+                            {{ booking["status"] }}
+                        </span>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No bookings found.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CHAT -->
+
+    <div class="card">
+
+        <h2>💬 Chat with S.A COOL STATION</h2>
+
+        <div class="chat-box" id="chatBox">
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message
+                        {% if message['sender'] == 'Customer' %}
+                            customer
+                        {% else %}
+                            mechanic
+                        {% endif %}
+                    ">
+
+                        <div class="messages" id="customer-messages">                                            {{ message["sender"] }}
+                        </div>
+
+                        <div>
+                            {{ message["message"] }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No messages yet.
+                    Send a message to the mechanic.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SEND MESSAGE -->
+
+        <form
+            method="POST"
+            action="/customer/dashboard"
+            class="chat-form"
+        >
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Type your message..."
+                required
+            >
+
+            <input
+                type="hidden"
+                name="name"
+                value="{{ name }}"
+            >
+
+            <input
+                type="hidden"
+                name="phone"
+                value="{{ phone }}"
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <a href="/" class="back">
+        ← Back to Home
+    </a>
+
+
+</div>
+<script>
+async function checkCustomerMessages() {
+
+    const phone = "{{ phone }}";
+
+    if (!phone) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/customer/chat/messages?phone=" +
+            encodeURIComponent(phone)
+        );
+
+        if (!response.ok) {
+            return;
+        }
+
+        const data = await response.json();
+
+        const messageBox =
+            document.getElementById("customer-messages");
+
+        if (!messageBox) {
+            return;
+        }
+
+        messageBox.innerHTML = "";
+
+        if (data.messages.length === 0) {
+
+            messageBox.innerHTML =
+                "<p>No messages yet. Send a message to the mechanic.</p>";
+
+            return;
+        }
+
+        data.messages.forEach(function(message) {
+
+            const div = document.createElement("div");
+
+            div.style.padding = "10px";
+            div.style.marginBottom = "10px";
+            div.style.borderRadius = "8px";
+
+            if (message.sender === "Customer") {
+                div.style.background = "#dbeafe";
+            } else {
+                div.style.background = "#d1e7dd";
+            }
+
+            const sender = document.createElement("strong");
+
+            sender.textContent =
+                message.sender === "Customer"
+                ? "👤 You"
+                : "🧑‍🔧 Mechanic";
+
+            const text = document.createElement("div");
+
+            text.textContent = message.message;
+
+            div.appendChild(sender);
+            div.appendChild(text);
+
+            messageBox.appendChild(div);
+        });
+
+        messageBox.scrollTop =
+            messageBox.scrollHeight;
+
+    } catch (error) {
+
+        console.log(
+            "Customer chat refresh error:",
+            error
+        );
+
+    }
+}
+
+setInterval(
+    checkCustomerMessages,
+    3000
+);
+</script>
+
+</body>
+
+</html>
